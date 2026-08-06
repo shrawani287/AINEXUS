@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inside the Algorithm - Watch Algorithm Learn</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Plotly.js CDN -->
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/training.css" />
+</head>
+<body class="bg-[#0B1020] text-slate-100 flex flex-col min-h-screen font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ================= TOP NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-[#0B1020]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <!-- Hamburger Menu Button -->
+      <button id="openSidebarBtn" class="p-2 rounded-lg bg-slate-800/60 hover:bg-slate-700/80 text-cyan-400 hover:text-cyan-300 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500/50 cursor-pointer" title="Open Navigation Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+
+      <!-- App Logo & Title -->
+      <div id="logoHomeBtn" class="flex items-center gap-2.5 cursor-pointer group">
+        <div class="p-1.5 rounded-lg bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 group-hover:border-cyan-400/50 transition-all">
+          <i data-lucide="brain" class="w-5 h-5 text-cyan-400"></i>
+        </div>
+        <span class="font-mono font-bold tracking-wider text-base bg-gradient-to-r from-slate-100 via-cyan-200 to-indigo-300 bg-clip-text text-transparent">
+          INSIDE THE ALGORITHM
+        </span>
+      </div>
+    </div>
+
+    <!-- Top Right: Active Page Badge -->
+    <div class="flex items-center gap-2 font-mono text-xs">
+      <span class="hidden sm:inline text-slate-500 font-medium">Active Page:</span>
+      <div class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-semibold flex items-center gap-2 shadow-sm shadow-cyan-500/10">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span>Watch Algorithm Learn</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SLIDING LEFT SIDEBAR ================= -->
+  <div id="sidebarOverlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 transition-opacity hidden"></div>
+
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 bg-[#0B1020] border-r border-slate-800/90 z-50 p-5 flex flex-col justify-between transform -translate-x-full shadow-2xl shadow-indigo-950/50">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-slate-800">
+        <div class="flex items-center gap-2">
+          <i data-lucide="brain" class="w-6 h-6 text-cyan-400"></i>
+          <span class="font-mono font-bold text-sm tracking-wide text-slate-100">
+            INSIDE THE ALGORITHM
+          </span>
+        </div>
+        <button id="closeSidebarBtn" class="p-1.5 rounded-md text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <nav class="mt-6 space-y-1 font-mono">
+        <p class="px-3 text-[10px] uppercase tracking-wider text-slate-500 mb-2 font-bold">Navigation</p>
+        
+        <button data-nav-target="home" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs transition-all cursor-pointer text-slate-300 hover:bg-slate-800/60 hover:text-slate-100">
+          <span class="flex items-center gap-2"><i data-lucide="home" class="w-4 h-4"></i> Home</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+        </button>
+
+        <button data-nav-target="dataset" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs transition-all cursor-pointer text-slate-300 hover:bg-slate-800/60 hover:text-slate-100">
+          <span class="flex items-center gap-2"><i data-lucide="database" class="w-4 h-4"></i> Dataset & AI Analysis</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+        </button>
+
+        <button data-nav-target="training" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-xs transition-all cursor-pointer nav-item-active">
+          <span class="flex items-center gap-2"><i data-lucide="play-circle" class="w-4 h-4"></i> Watch Algorithm Learn</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+        </button>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-slate-800/80 font-mono text-[11px] text-slate-500">
+      <p class="text-cyan-400/90 font-medium mb-0.5">Interactive ML Laboratory</p>
+      <p>Flask Python Backend Powered</p>
+    </div>
+  </aside>
+
+  <!-- ================= TRAINING MAIN VIEW ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 space-y-8 font-mono">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-100 flex items-center gap-2">
+          <i data-lucide="play-circle" class="w-6 h-6 text-cyan-400"></i>
+          Watch Algorithm Learn
+        </h1>
+        <p class="text-xs text-slate-400 font-sans mt-1">Interactive step-by-step model training visualization & loss curves.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Controls & Speed Settings Panel -->
+      <div class="lg:col-span-4 space-y-6 glass-card p-6 rounded-2xl">
+        <h2 class="text-sm font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="sliders" class="w-4 h-4"></i> Training Parameters
+        </h2>
+
+        <div class="space-y-4 text-xs font-sans">
+          <!-- Recommended Algorithms Container (Multiple Recommendations) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-cyan-300 font-mono text-[11px] font-bold uppercase tracking-wider">
+              <span class="flex items-center gap-1.5"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-400"></i> Recommended Algorithms</span>
+              <span class="text-[10px] text-slate-400 font-normal">Top Matches</span>
+            </div>
+
+            <div id="trainingRecContainer" class="space-y-2 font-mono">
+              <!-- Dynamically populated cards for multiple recommended algorithms -->
+            </div>
+          </div>
+
+          <!-- Dynamic Model Hyperparameters Panel -->
+          <div id="dynamicParamsContainer" class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-3 font-mono">
+            <!-- Dynamically populated per selected algorithm -->
+          </div>
+
+          <!-- Visualization Speed Control -->
+          <div class="space-y-2 pt-3 border-t border-slate-800">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span class="text-slate-300 font-medium flex items-center gap-1.5">
+                <i data-lucide="gauge" class="w-4 h-4 text-cyan-400"></i> Visualization Speed
+              </span>
+              <span id="speedDisplayVal" class="text-cyan-400 font-bold font-mono">1x</span>
+            </div>
+
+            <!-- Speed Presets -->
+            <div class="speed-preset-grid font-mono">
+              <button type="button" class="btn-speed py-1 text-[11px] font-bold rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700 transition-all cursor-pointer" data-speed="0.25">0.25x</button>
+              <button type="button" class="btn-speed py-1 text-[11px] font-bold rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700 transition-all cursor-pointer" data-speed="0.5">0.5x</button>
+              <button type="button" class="btn-speed btn-speed-active py-1 text-[11px] font-bold rounded-lg cursor-pointer transition-all" data-speed="1">1x</button>
+              <button type="button" class="btn-speed py-1 text-[11px] font-bold rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700 transition-all cursor-pointer" data-speed="2">2x</button>
+              <button type="button" class="btn-speed py-1 text-[11px] font-bold rounded-lg bg-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-700 transition-all cursor-pointer" data-speed="4">4x</button>
+            </div>
+
+            <!-- Speed Range Slider -->
+            <input type="range" id="speedSlider" min="0.25" max="4" step="0.25" value="1" class="w-full accent-cyan-400 cursor-pointer" />
+          </div>
+
+          <!-- Action Controls -->
+          <div class="pt-2 grid grid-cols-2 gap-2">
+            <button id="btnTrain" class="col-span-2 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-slate-950 font-mono font-bold text-xs flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-cyan-500/20">
+              <i data-lucide="play" class="w-4 h-4 fill-slate-950"></i> Train Model
+            </button>
+
+            <button id="btnPlayPause" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs flex items-center justify-center gap-1.5 cursor-pointer border border-slate-700">
+              <i data-lucide="pause" class="w-3.5 h-3.5"></i> <span id="playPauseText">Pause</span>
+            </button>
+
+            <button id="btnReset" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono text-xs flex items-center justify-center gap-1.5 cursor-pointer border border-slate-700">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Training Visualizations -->
+      <div class="lg:col-span-8 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Decision Boundary Plot -->
+          <div class="plot-card p-4">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono">LIVE VIEW</h3>
+              <span id="epochBadge" class="px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 font-mono text-[10px] border border-cyan-500/30 font-bold">Epoch: 0</span>
+            </div>
+            <div id="boundaryPlot" class="w-full h-64 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800"></div>
+          </div>
+
+          <!-- Loss & Accuracy Curve -->
+          <div class="plot-card p-4">
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono">Loss Curve</h3>
+              <span id="lossValBadge" class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 font-mono text-[10px] border border-indigo-500/30 font-bold">Loss: --</span>
+            </div>
+            <div id="lossPlot" class="w-full h-64 bg-slate-950/80 rounded-xl overflow-hidden border border-slate-800"></div>
+          </div>
+
+        </div>
+
+        <!-- Dataset Preview in Training Page -->
+        <div class="glass-card p-5 rounded-2xl space-y-3 font-mono">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+              <i data-lucide="table" class="w-4 h-4 text-cyan-400"></i> Active Dataset Samples
+            </h3>
+            <span id="trainingDatasetCountBadge" class="text-[10px] text-cyan-400 font-bold bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/30">200 Samples</span>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800/90 max-h-48 bg-slate-950/80">
+            <table class="w-full text-left text-xs font-mono">
+              <thead class="bg-slate-900/90 text-slate-400 border-b border-slate-800 sticky top-0">
+                <tr>
+                  <th class="px-3.5 py-2">#</th>
+                  <th class="px-3.5 py-2">Feature 1</th>
+                  <th class="px-3.5 py-2">Feature 2 / X</th>
+                  <th class="px-3.5 py-2">Target Label</th>
+                </tr>
+              </thead>
+              <tbody id="trainingDatasetTableBody" class="divide-y divide-slate-800/50 text-slate-300">
+                <!-- Row previews injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Training Explanation & Dynamics -->
+        <div class="p-5 rounded-2xl glass-card space-y-4 font-sans">
+          <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="brain" class="w-4 h-4 text-cyan-400"></i> Training Insights & Dynamics
+          </div>
+          
+          <p id="aiTrainingExplanation" class="text-xs text-slate-300 leading-relaxed font-sans">
+            As training progresses, gradient descent adjusts weight vectors to minimize loss. Watch how decision boundaries shift dynamically to separate classes with higher accuracy.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Load Common & Training Scripts -->
+  <script src="/js/common.js"></script>
+  <script type="module" src="/js/training.js"></script>
+</body>
+</html>

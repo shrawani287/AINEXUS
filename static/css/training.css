@@ -1,0 +1,30 @@
+/* Training Page Specific Styles */
+
+.btn-speed-active {
+  background-color: #06b6d4 !important;
+  color: #020617 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+}
+
+.speed-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.plot-card {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  border-radius: 1rem;
+}
+
+.ai-chat-bubble {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
