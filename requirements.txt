@@ -10,10 +10,13 @@ pandas>=2.0.0
 numpy>=1.26.0
 scikit-learn>=1.3.0
 
+<<<<<<< HEAD
 # --- AI tutor (ml/tutor.py) ---
 # Optional: only used if OPENAI_API_KEY is set in the environment.
 # Without it, tutor.py falls back to a rule-based explanation automatically.
 openai>=1.0.0
+=======
+>>>>>>> aef6ff08bd749c9d08fef3629061b6fa29d1df4c
 
 # --- production serving (optional) ---
 gunicorn>=21.2.0
